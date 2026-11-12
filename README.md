@@ -6,6 +6,8 @@ Public deployment: [Daymark](https://daymark.calendarview.workers.dev). Google s
 
 Production Google redirect URI: `https://daymark.calendarview.workers.dev/api/auth/callback/google`. Production privacy page: [Privacy](https://daymark.calendarview.workers.dev/privacy).
 
+iPhone Home Screen shortcuts use `public/apple-touch-icon.png`, an opaque 180×180 PNG of the calendar-and-checkmark favicon with a square background (iOS applies its own rounded corners). Keep it in sync with `public/favicon.svg` when updating the logo. After deploying an icon change, existing shortcuts may need to be removed and added again from Safari → Share → Add to Home Screen.
+
 ## Run locally
 
 Use Node 24 (Node 22+ is required for the Cloudflare CLI).
