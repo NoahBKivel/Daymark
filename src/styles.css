@@ -2090,9 +2090,22 @@ body:has([role='dialog']) .toast {
   color: var(--accent);
 }
 
-.event-preferences-grid {
+.event-guests-field {
   display: grid;
-  gap: 16px;
+  gap: 8px;
+  min-width: 0;
+}
+.event-guests-field label,
+.event-guests-field select {
+  min-width: 0;
+}
+.event-guests-field select {
+  width: 100%;
+}
+.event-fields label,
+.event-fields .form-grid,
+.event-fields select,
+.event-fields textarea {
   min-width: 0;
 }
 .event-color-field {
@@ -2109,26 +2122,39 @@ body:has([role='dialog']) .toast {
   color: var(--secondary);
 }
 @media (min-width: 901px) {
-  .modal-wide .editor-form > .event-preferences-grid {
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 22px;
-    align-items: start;
+  .modal-wide .event-editor-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .event-preferences-grid > .event-color-field {
+  /* Share grid rows while retaining the fieldset's native disabled behavior. */
+  .modal-wide .event-editor-form > .event-fields {
+    display: contents;
+  }
+  .event-editor-form > :not(.event-fields):not(.event-color-field) {
+    grid-column: 1 / -1;
+  }
+  .event-fields > .event-description-field {
+    grid-row: span 3;
+    align-self: stretch;
+  }
+  .event-fields > .event-guests-field {
+    grid-row: span 2;
+  }
+  .event-fields > .event-availability-grid {
     grid-column: 2;
   }
-}
-@media (min-width: 901px) {
-  .event-preferences-grid > .event-color-field:only-child {
-    grid-column: 1 / -1;
+  .event-description-field textarea {
+    flex: 1;
+    min-height: 120px;
+  }
+  .event-editor-form > .event-color-field {
+    grid-column: 2 / -1;
   }
 }
 
 @media (min-width: 901px) {
   .modal-wide .event-editor-form,
   .modal-wide .event-editor-form .event-fields {
-    row-gap: 8px;
+    row-gap: 6px;
   }
 }
 

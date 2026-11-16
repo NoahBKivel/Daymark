@@ -1003,17 +1003,33 @@ export function EventEditor({
               onChange={(e) => setLocation(e.target.value)}
             />
           </label>
-          <label>
-            <span>
-              <Users size={15} /> Guests
-            </span>
-            <input
-              aria-label="Guests"
-              placeholder="Email addresses, separated by commas"
-              value={guests}
-              onChange={(e) => setGuests(e.target.value)}
-            />
-          </label>
+          <div className="event-guests-field">
+            <label>
+              <span>
+                <Users size={15} /> Guests
+              </span>
+              <input
+                aria-label="Guests"
+                placeholder="Email addresses, separated by commas"
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
+              />
+            </label>
+            {(guests || event?.attendees?.length) && (
+              <label>
+                Guest notifications
+                <select
+                  aria-label="Guest notifications"
+                  disabled={readOnly || busy}
+                  value={sendUpdates}
+                  onChange={(e) => setSendUpdates(e.target.value as 'all' | 'none')}
+                >
+                  <option value="all">Send invitations and updates to guests</option>
+                  <option value="none">Do not send update emails</option>
+                </select>
+              </label>
+            )}
+          </div>
           <label>
             <span>
               <Video size={15} /> Google Meet
@@ -1029,7 +1045,7 @@ export function EventEditor({
               </span>
             )}
           </label>
-          <label>
+          <label className="event-description-field">
             Description
             <textarea
               aria-label="Event description"
@@ -1076,28 +1092,12 @@ export function EventEditor({
             </select>
           </label>
         </fieldset>
-        <div className="event-preferences-grid">
-          {(guests || event?.attendees?.length) && (
-            <label>
-              Guest notifications
-              <select
-                aria-label="Guest notifications"
-                disabled={readOnly || busy}
-                value={sendUpdates}
-                onChange={(e) => setSendUpdates(e.target.value as 'all' | 'none')}
-              >
-                <option value="all">Send invitations and updates to guests</option>
-                <option value="none">Do not send update emails</option>
-              </select>
-            </label>
-          )}
-          {(!readOnly || canChangeColor) && (
-            <fieldset disabled={busy} className="event-color-field">
-              <legend>Color</legend>
-              <EventColorPicker value={colorId} onChange={setColorId} />
-            </fieldset>
-          )}
-        </div>
+        {(!readOnly || canChangeColor) && (
+          <fieldset disabled={busy} className="event-color-field">
+            <legend>Color</legend>
+            <EventColorPicker value={colorId} onChange={setColorId} />
+          </fieldset>
+        )}
         {event?.attendees?.some((a) => a.self) && (
           <div className="rsvp">
             <span>Going?</span>
