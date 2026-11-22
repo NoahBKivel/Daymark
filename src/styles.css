@@ -488,6 +488,41 @@ a {
   gap: 6px;
   align-items: center;
 }
+@media (min-width: 901px) {
+  .sidebar {
+    padding-top: 18px;
+    padding-bottom: 12px;
+  }
+  .sidebar .create-button {
+    height: 40px;
+  }
+  .sidebar .mini-calendar {
+    margin: 16px 0;
+  }
+  .sidebar .mini-heading,
+  .sidebar .section-label {
+    margin-bottom: 6px;
+  }
+  .sidebar .mini-grid {
+    row-gap: 2px;
+  }
+  .sidebar .mini-weekday {
+    padding-bottom: 2px;
+  }
+  .sidebar .sidebar-section {
+    margin-bottom: 14px;
+  }
+  .sidebar .visibility-row {
+    min-height: 28px;
+  }
+  .sidebar .show-completed {
+    margin-top: 10px;
+  }
+  .sidebar .sidebar-bottom {
+    padding-top: 12px;
+  }
+}
+
 .sidebar-note {
   font-size: 11px;
   line-height: 1.6;
