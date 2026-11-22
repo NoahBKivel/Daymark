@@ -5,39 +5,50 @@
 }
 :root {
   font-family: var(--font-sans);
-  color: #303934;
+  color: var(--ink);
   background: #fff;
   font-synthesis: none;
   --bg: #fff;
   --calendar-bg: #fff;
-  --sidebar-bg: #fafbf9;
-  --panel: #fafbf9;
-  --soft: #f2f5f1;
-  --line: #e7ebe5;
-  --line-strong: #d9e0d7;
-  --ink: #303934;
-  --muted: #8a938c;
-  --secondary: #68736b;
-  --accent: #3e7b62;
-  --accent-soft: #eaf2eb;
-  --shadow: 0 16px 70px #243b2b20;
+  --sidebar-bg: #fafafa;
+  --panel: #fafafa;
+  --soft: #f3f3f3;
+  --line: #e8e8e8;
+  --line-strong: #dcdcdc;
+  --ink: #303030;
+  --muted: #737373;
+  --secondary: #636363;
+  --accent: #333333;
+  --accent-soft: #ededed;
+  --shadow: 0 16px 70px #00000020;
+  /* Preserve color-coded cards independently of the neutral UI palette. */
+  --item-bg: #fff;
+  --item-ink: #303934;
+  --item-soft: #f2f5f1;
+  --item-line: #d9e0d7;
+  --item-muted: #8a938c;
   --red: #b96351;
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #1b201d;
+  --bg: #1b1b1b;
   --calendar-bg: #181818;
   --sidebar-bg: #202020;
-  --panel: #181d1a;
-  --soft: #252d27;
-  --line: #303931;
-  --line-strong: #435045;
-  --ink: #e1e7df;
-  --muted: #8b988e;
-  --secondary: #a5b2a7;
-  --accent: #95c2a6;
-  --accent-soft: #2a3d30;
+  --panel: #181818;
+  --soft: #252525;
+  --line: #333333;
+  --line-strong: #494949;
+  --ink: #e5e5e5;
+  --muted: #9a9a9a;
+  --secondary: #b0b0b0;
+  --accent: #d4d4d4;
+  --accent-soft: #303030;
   --shadow: 0 18px 80px #0006;
+  --item-bg: #1b201d;
+  --item-ink: #e1e7df;
+  --item-soft: #252d27;
+  --item-line: #435045;
+  --item-muted: #8b988e;
   --red: #e09887;
   color-scheme: dark;
   background: var(--bg);
@@ -220,6 +231,9 @@ a {
   display: inline-block;
   flex-shrink: 0;
 }
+.demo-badge > span {
+  background: var(--muted);
+}
 .button {
   height: 38px;
   border-radius: 7px;
@@ -293,7 +307,7 @@ a {
   border: 1px solid var(--line-strong);
   border-radius: 9px;
   background: var(--bg);
-  box-shadow: 0 2px 4px #192c1d04;
+  box-shadow: 0 2px 4px #00000004;
   flex-shrink: 0;
   font-size: 14px;
   font-weight: 550;
@@ -469,7 +483,7 @@ a {
   margin-bottom: 13px;
 }
 .note-icon {
-  color: #88a083;
+  color: var(--secondary);
   transform: rotate(-7deg);
 }
 .gentle-note p {
@@ -589,7 +603,7 @@ a {
 .view-switch > button.active {
   background: var(--bg);
   color: var(--ink);
-  box-shadow: 0 1px 3px #25392710;
+  box-shadow: 0 1px 3px #00000010;
 }
 .task-panel-toggle {
   margin-left: 1px;
@@ -650,7 +664,7 @@ a {
   --fc-page-bg-color: var(--calendar-bg);
   --fc-neutral-bg-color: var(--soft);
   --fc-today-bg-color: transparent;
-  --fc-highlight-color: #759c7c13;
+  --fc-highlight-color: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--ink);
   font-size: 12px;
 }
@@ -699,7 +713,7 @@ a {
   color: var(--accent);
 }
 .fc .fc-day-today {
-  background: #91b19105;
+  background: color-mix(in srgb, var(--accent) 2%, transparent);
 }
 .fc .fc-dayGridMonth-view .fc-day-today {
   box-shadow: inset 0 0 0 1px var(--accent);
@@ -730,12 +744,12 @@ a {
   margin-bottom: 3px;
 }
 .event-card {
-  background: color-mix(in srgb, var(--event-color) 19%, var(--bg));
+  background: color-mix(in srgb, var(--event-color) 19%, var(--item-bg));
   border-left: 3px solid var(--event-color);
   padding: 6px 7px 5px;
   border-radius: 3px;
   min-height: 28px;
-  color: color-mix(in srgb, var(--event-color) 25%, var(--ink));
+  color: color-mix(in srgb, var(--event-color) 25%, var(--item-ink));
   overflow: hidden;
   height: 100%;
   font-size: 11px;
@@ -755,7 +769,7 @@ a {
   flex: 1;
 }
 .event-check {
-  border: 1px solid color-mix(in srgb, var(--event-color) 65%, var(--ink));
+  border: 1px solid color-mix(in srgb, var(--event-color) 65%, var(--item-ink));
   border-radius: 3px;
   flex-shrink: 0;
   width: 11px;
@@ -800,17 +814,17 @@ a {
 }
 .calendar-task.completed .event-card {
   opacity: 0.57;
-  background: var(--soft);
-  border-left-color: var(--line-strong);
+  background: var(--item-soft);
+  border-left-color: var(--item-line);
 }
 .calendar-event.past .event-card {
   opacity: 0.57;
-  background: var(--soft);
-  border-left-color: var(--line-strong);
+  background: var(--item-soft);
+  border-left-color: var(--item-line);
 }
 .calendar-task.completed .event-card-title > span {
   text-decoration: line-through;
-  text-decoration-color: var(--muted);
+  text-decoration-color: var(--item-muted);
 }
 .calendar-task.overdue .task-deadline {
   color: var(--red);
@@ -1088,7 +1102,7 @@ a {
   margin-top: 15px;
 }
 .tiny-spark {
-  color: #b59e75;
+  color: var(--secondary);
 }
 .task-panel-bottom p {
   font-size: 10px;
@@ -1128,7 +1142,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: #17221b66;
+  background: #00000066;
   backdrop-filter: blur(4px);
   animation: appear 0.15s ease-out;
 }
@@ -1524,13 +1538,19 @@ input[type='checkbox'] {
 }
 .rsvp {
   display: flex;
-  gap: 8px;
-  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  align-items: flex-start;
   font-size: 12px;
 }
 .rsvp > span {
-  margin-right: auto;
+  font-weight: 500;
   color: var(--secondary);
+}
+.rsvp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .theme-choices {
   display: grid;
@@ -1775,7 +1795,7 @@ input[type='checkbox'] {
     bottom: 0;
     z-index: 20;
     width: 285px;
-    box-shadow: -10px 0 30px #17291e0a;
+    box-shadow: -10px 0 30px #0000000a;
   }
   .calendar-footer {
     font-size: 9px;
@@ -1795,7 +1815,7 @@ input[type='checkbox'] {
     display: block;
     position: fixed;
     inset: 77px 0 0;
-    background: #17291e33;
+    background: #00000033;
     z-index: 30;
   }
   .topbar {
@@ -1927,7 +1947,7 @@ input[type='checkbox'] {
     width: min(310px, 85vw);
     padding-top: 22px;
     z-index: 29;
-    box-shadow: -12px 0 50px #14211725;
+    box-shadow: -12px 0 50px #00000025;
   }
   .fc .fc-col-header-cell {
     height: 31px;
@@ -2008,7 +2028,7 @@ input[type='checkbox'] {
     width: 49px;
     background: var(--accent);
     color: var(--bg);
-    box-shadow: 0 5px 20px #203c2840;
+    box-shadow: 0 5px 20px #00000040;
   }
   .modal {
     padding: 21px 20px;
@@ -2125,7 +2145,8 @@ body:has([role='dialog']) .toast {
   color: var(--accent);
 }
 
-.event-guests-field {
+.event-guests-field,
+.event-repeat-fields {
   display: grid;
   gap: 8px;
   min-width: 0;
@@ -2143,6 +2164,12 @@ body:has([role='dialog']) .toast {
 .event-fields textarea {
   min-width: 0;
 }
+.event-date-grid > .inline-label {
+  grid-column: 1 / -1;
+}
+.event-description-field textarea {
+  min-height: 170px;
+}
 .event-color-field {
   border: 0;
   padding: 0;
@@ -2159,30 +2186,81 @@ body:has([role='dialog']) .toast {
 @media (min-width: 901px) {
   .modal-wide .event-editor-form {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'title title title'
+      'calendar dates dates'
+      'repeat location meeting'
+      'description description guests'
+      'description description response'
+      'description description availability'
+      'color color reminder';
+  }
+  .modal-wide .event-editor-form:has(> .creation-switch) {
+    grid-template-areas:
+      'creation creation creation'
+      'title title title'
+      'calendar dates dates'
+      'repeat location meeting'
+      'description description guests'
+      'description description response'
+      'description description availability'
+      'color color reminder';
+  }
+  .event-editor-form > .creation-switch {
+    grid-area: creation;
   }
   /* Share grid rows while retaining the fieldset's native disabled behavior. */
   .modal-wide .event-editor-form > .event-fields {
     display: contents;
   }
-  .event-editor-form > :not(.event-fields):not(.event-color-field) {
+  .event-editor-form > :not(.event-fields):not(.event-color-field):not(.rsvp) {
     grid-column: 1 / -1;
   }
-  .event-fields > .event-description-field {
-    grid-row: span 3;
-    align-self: stretch;
+  .event-fields > .event-title-input {
+    grid-area: title;
+  }
+  .event-calendar-field {
+    grid-area: calendar;
+  }
+  .event-fields > .event-date-grid {
+    grid-area: dates;
+    position: relative;
+  }
+  .event-date-grid > .inline-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .event-repeat-fields {
+    grid-area: repeat;
+  }
+  .event-location-field {
+    grid-area: location;
+  }
+  .event-meeting-field {
+    grid-area: meeting;
   }
   .event-fields > .event-guests-field {
-    grid-row: span 2;
+    grid-area: guests;
+  }
+  .event-fields > .event-description-field {
+    grid-area: description;
+    align-self: stretch;
   }
   .event-fields > .event-availability-grid {
-    grid-column: 2;
+    grid-area: availability;
+  }
+  .event-reminder-field {
+    grid-area: reminder;
   }
   .event-description-field textarea {
     flex: 1;
-    min-height: 120px;
   }
   .event-editor-form > .event-color-field {
-    grid-column: 2 / -1;
+    grid-area: color;
+  }
+  .event-editor-form > .rsvp {
+    grid-area: response;
   }
 }
 

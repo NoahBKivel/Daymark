@@ -893,7 +893,7 @@ export function EventEditor({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
-          <label>
+          <label className="event-calendar-field">
             Calendar
             <select
               aria-label="Event calendar"
@@ -914,19 +914,6 @@ export function EventEditor({
                   </option>
                 ))}
             </select>
-          </label>
-          <label className="inline-label">
-            <input
-              type="checkbox"
-              checked={allDay}
-              onChange={(e) => {
-                const v = e.target.checked;
-                setAllDay(v);
-                setStart(v ? start.slice(0, 10) : `${start.slice(0, 10)}T10:00`);
-                setEnd(v ? end.slice(0, 10) : `${end.slice(0, 10)}T11:00`);
-              }}
-            />
-            All-day event
           </label>
           <div className="form-grid event-date-grid">
             <label>
@@ -951,48 +938,65 @@ export function EventEditor({
                 required
               />
             </label>
-          </div>
-          <label>
-            <span>
-              <Repeat2 size={15} /> Repeat
-            </span>
-            <select
-              aria-label="Event repeat"
-              value={repeat}
-              onChange={(e) => setRepeat(e.target.value)}
-            >
-              <option value="keep">
-                {event?.recurringEventId || event?.recurrence
-                  ? 'Keep existing repeat schedule'
-                  : 'Does not repeat'}
-              </option>
-              <option value="none">Does not repeat</option>
-              <option value="DAILY">Daily</option>
-              <option value="WEEKLY">Weekly</option>
-              <option value="MONTHLY">Monthly</option>
-              <option value="YEARLY">Yearly</option>
-            </select>
-          </label>
-          {(event?.recurringEventId || event?.recurrence) && (
-            <label>
-              Apply changes to
-              <select
-                aria-label="Event edit scope"
-                disabled={movingCalendar}
-                value={scope}
-                onChange={(e) => setScope(e.target.value as EditScope)}
-              >
-                <option value="one">Only this event</option>
-                <option value="following">This and following events</option>
-                <option value="all">All events in the series</option>
-              </select>
-              {movingCalendar && <small>Changing calendars moves the entire series.</small>}
-              {scope === 'following' && (
-                <small>Following-event edits reset future exceptions, as in Google Calendar.</small>
-              )}
+            <label className="inline-label">
+              <input
+                type="checkbox"
+                checked={allDay}
+                onChange={(e) => {
+                  const v = e.target.checked;
+                  setAllDay(v);
+                  setStart(v ? start.slice(0, 10) : `${start.slice(0, 10)}T10:00`);
+                  setEnd(v ? end.slice(0, 10) : `${end.slice(0, 10)}T11:00`);
+                }}
+              />
+              All-day event
             </label>
-          )}
-          <label>
+          </div>
+          <div className="event-repeat-fields">
+            <label>
+              <span>
+                <Repeat2 size={15} /> Repeat
+              </span>
+              <select
+                aria-label="Event repeat"
+                value={repeat}
+                onChange={(e) => setRepeat(e.target.value)}
+              >
+                <option value="keep">
+                  {event?.recurringEventId || event?.recurrence
+                    ? 'Keep existing repeat schedule'
+                    : 'Does not repeat'}
+                </option>
+                <option value="none">Does not repeat</option>
+                <option value="DAILY">Daily</option>
+                <option value="WEEKLY">Weekly</option>
+                <option value="MONTHLY">Monthly</option>
+                <option value="YEARLY">Yearly</option>
+              </select>
+            </label>
+            {(event?.recurringEventId || event?.recurrence) && (
+              <label>
+                Apply changes to
+                <select
+                  aria-label="Event edit scope"
+                  disabled={movingCalendar}
+                  value={scope}
+                  onChange={(e) => setScope(e.target.value as EditScope)}
+                >
+                  <option value="one">Only this event</option>
+                  <option value="following">This and following events</option>
+                  <option value="all">All events in the series</option>
+                </select>
+                {movingCalendar && <small>Changing calendars moves the entire series.</small>}
+                {scope === 'following' && (
+                  <small>
+                    Following-event edits reset future exceptions, as in Google Calendar.
+                  </small>
+                )}
+              </label>
+            )}
+          </div>
+          <label className="event-location-field">
             <span>
               <MapPin size={15} /> Location
             </span>
@@ -1030,7 +1034,7 @@ export function EventEditor({
               </label>
             )}
           </div>
-          <label>
+          <label className="event-meeting-field">
             <span>
               <Video size={15} /> Google Meet
             </span>
@@ -1049,7 +1053,7 @@ export function EventEditor({
             Description
             <textarea
               aria-label="Event description"
-              rows={3}
+              rows={7}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Anything else to know?"
@@ -1078,7 +1082,7 @@ export function EventEditor({
               </select>
             </label>
           </div>
-          <label>
+          <label className="event-reminder-field">
             Google event reminder
             <select value={reminder} onChange={(e) => setReminder(e.target.value)}>
               {event && <option value="keep">Keep existing reminders</option>}
@@ -1099,30 +1103,32 @@ export function EventEditor({
           </fieldset>
         )}
         {event?.attendees?.some((a) => a.self) && (
-          <div className="rsvp">
-            <span>Going?</span>
-            {(['accepted', 'tentative', 'declined'] as const).map((status, i) => (
-              <button
-                type="button"
-                key={status}
-                className="button secondary"
-                disabled={busy}
-                onClick={async () => {
-                  setBusy(true);
-                  try {
-                    await client.rsvp(event, status);
-                    onSaved('RSVP updated');
-                    onClose();
-                  } catch (e) {
-                    setError((e as Error).message);
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
-              >
-                {['Yes', 'Maybe', 'No'][i]}
-              </button>
-            ))}
+          <div className="rsvp" role="group" aria-labelledby="event-rsvp-label">
+            <span id="event-rsvp-label">Going?</span>
+            <div className="rsvp-actions">
+              {(['accepted', 'tentative', 'declined'] as const).map((status, i) => (
+                <button
+                  type="button"
+                  key={status}
+                  className="button secondary"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      await client.rsvp(event, status);
+                      onSaved('RSVP updated');
+                      onClose();
+                    } catch (e) {
+                      setError((e as Error).message);
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  {['Yes', 'Maybe', 'No'][i]}
+                </button>
+              ))}
+            </div>
           </div>
         )}
         {event?.htmlLink && (
