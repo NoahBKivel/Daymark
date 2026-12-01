@@ -116,6 +116,7 @@ export const GOOGLE_EVENT_COLORS = [
   { id: '11', name: 'Tomato', hex: '#d60000' },
 ] as const;
 export const DEFAULT_CALENDAR_COLOR = GOOGLE_EVENT_COLORS[1];
+export const DEFAULT_EXTERNAL_EVENT_COLOR = GOOGLE_EVENT_COLORS[4];
 export type GoogleEventColorId = (typeof GOOGLE_EVENT_COLORS)[number]['id'];
 export type CalendarEvent = {
   id: string;

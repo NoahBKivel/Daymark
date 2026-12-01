@@ -53,7 +53,7 @@ import {
 import {
   backupSchema,
   defaultSettings,
-  DEFAULT_CALENDAR_COLOR,
+  DEFAULT_EXTERNAL_EVENT_COLOR,
   GOOGLE_EVENT_COLORS,
   type CalendarEvent,
   type RangeData,
@@ -493,8 +493,7 @@ export default function App() {
           event: e,
           color:
             GOOGLE_EVENT_COLORS.find((color) => color.id === e.colorId)?.hex ||
-            calendars.find((c) => c.id === e.calendarId)?.backgroundColor ||
-            DEFAULT_CALENDAR_COLOR.hex,
+            DEFAULT_EXTERNAL_EVENT_COLOR.hex,
         },
       })),
     ],

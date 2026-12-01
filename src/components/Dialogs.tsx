@@ -175,7 +175,7 @@ function EventColorPicker({
         aria-pressed={!value}
         onClick={() => onChange(null)}
       >
-        Calendar color
+        Default color
       </button>
       {GOOGLE_EVENT_COLORS.map((color) => (
         <button
@@ -758,7 +758,7 @@ export function EventEditor({
     event ? (event.visibility as 'default' | 'public' | 'private') || 'default' : 'private',
   );
   const [colorId, setColorId] = useState<string | null>(
-    event?.colorId || DEFAULT_CALENDAR_COLOR.id,
+    event ? event.colorId || null : DEFAULT_CALENDAR_COLOR.id,
   );
   const [meet, setMeet] = useState(false);
   const [sendUpdates, setSendUpdates] = useState<'all' | 'none'>('all');
