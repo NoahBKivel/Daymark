@@ -190,6 +190,9 @@ export default function App() {
     DateTime.now().startOf('month').toISODate(),
   );
   const [selectedDate, setSelectedDate] = useState(todayString);
+  const [monthPicker, setMonthPicker] = useState(false);
+  const [pickerYear, setPickerYear] = useState(DateTime.now().year);
+  const [pickerMonth, setPickerMonth] = useState<number>(DateTime.now().month);
   const [now, setNow] = useState(DateTime.now);
   const [sidebar, setSidebar] = useState(() => window.innerWidth > 900);
   const [taskPanel, setTaskPanel] = useState(false);
@@ -858,7 +861,21 @@ export default function App() {
           <main className="calendar-main">
             <div className="calendar-toolbar">
               <div className="calendar-title-group">
-                <h1>{title}</h1>
+                <h1>
+                  <button
+                    className="calendar-date-heading"
+                    aria-haspopup="dialog"
+                    aria-expanded={monthPicker}
+                    onClick={() => {
+                      const date = DateTime.fromISO(selectedDate);
+                      setPickerYear(date.year);
+                      setPickerMonth(date.month);
+                      setMonthPicker(true);
+                    }}
+                  >
+                    {title} <ChevronDown size={17} aria-hidden="true" />
+                  </button>
+                </h1>
               </div>
               <div className="calendar-controls">
                 <button
@@ -1398,6 +1415,60 @@ export default function App() {
               <ColorPicker value={listColor} onChange={setListColor} />
               <div className="modal-footer">
                 <button className="button primary">Save list</button>
+              </div>
+            </form>
+          </Modal>
+        )}
+        {monthPicker && (
+          <Modal title="Go to month" onClose={() => setMonthPicker(false)}>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                const date = DateTime.fromObject({ year: pickerYear, month: pickerMonth, day: 1 });
+                if (!date.isValid || pickerYear < 1 || pickerYear > 9999) return;
+                goTo(date.toISODate()!);
+                setMonthPicker(false);
+              }}
+            >
+              <div className="form-grid">
+                <label>
+                  Month
+                  <select
+                    value={pickerMonth}
+                    onChange={(event) => setPickerMonth(Number(event.target.value))}
+                  >
+                    {Array.from({ length: 12 }, (_, index) => (
+                      <option key={index + 1} value={index + 1}>
+                        {DateTime.fromObject({ month: index + 1 }).toFormat('MMMM')}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Year
+                  <input
+                    type="number"
+                    min="1"
+                    max="9999"
+                    required
+                    value={pickerYear || ''}
+                    onChange={(event) => setPickerYear(Number(event.target.value))}
+                  />
+                </label>
+              </div>
+              <div className="modal-footer">
+                <div className="footer-actions">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={() => setMonthPicker(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" className="button primary">
+                    Go to month
+                  </button>
+                </div>
               </div>
             </form>
           </Modal>

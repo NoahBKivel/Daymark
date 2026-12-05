@@ -565,6 +565,22 @@ a {
   letter-spacing: -0.85px;
   line-height: 1.4;
 }
+.calendar-date-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  border-radius: 5px;
+}
+.calendar-date-heading > svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.calendar-date-heading:hover {
+  color: var(--secondary);
+}
 .month-caption {
   font-size: 12px;
   color: var(--muted);
